@@ -90,3 +90,48 @@ When rows are skipped, the total says so (for example "2 of 3 rows used"), so a 
 - [SPEC.md](SPEC.md): what `rank_offers` takes, returns, and promises.
 - [TEST_LOG.md](TEST_LOG.md): every check that was run, with real results.
 - [DECISIONS.md](DECISIONS.md): the choices made along the way, and what was rejected.
+
+## The Q&A web API (Day 32)
+
+`api.py` puts the document Q&A from Days 28–30 behind a small web API. It answers questions only from the 3 synthetic offer documents in `docs/`, cites the chunk each fact came from, and says "I don't know — not in the documents" when they don't hold the answer. With no `LLM_API_KEY` in `.env` (the default), it uses the stub embedding and the stub answer: no API key, no paid call, nothing sent anywhere.
+
+### How to run it
+
+Install the libraries once:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the server from the repo folder:
+
+```bash
+python3 -m uvicorn api:app --port 8000
+```
+
+In a second terminal, check it's up:
+
+```bash
+curl -s localhost:8000/health
+```
+
+Ask a question:
+
+```bash
+curl -s -X POST localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": "Which city pays $3,900.00?"}'
+```
+
+Expected answer:
+
+```
+{"answer":"From boston_offer.md: \"The weekly total is $3,900.00.\" [boston_offer.md, chunk 1]","citations":[{"source":"boston_offer.md","chunk":1}]}
+```
+
+Stop the server with Ctrl+C.
+
+Good to know:
+
+- **Startup rebuilds the search index in memory** from `docs/`. It never reads or writes `./chroma_db`, so an old or different index can't change the answers.
+- **`/ask` only returns an answer that passed Day 29's checks:** every number must be in the chunk it cites, and every citation must be a retrieved chunk. Otherwise it answers HTTP 502 with the reasons.
+- **A bad request gets HTTP 422:** a missing `question`, a non-text value, more than 1,000 characters, or a body that isn't JSON.
+- **The stub matches exact words only.** "Salary" won't find "pay".
