@@ -97,10 +97,32 @@ When rows are skipped, the total says so (for example "2 of 3 rows used"), so a 
 
 ### How to run it
 
-Install the libraries once:
+**Which Python:** use **Python 3.13**, the version this was tested on. The libraries need **3.11 or newer**. 3.14 should work but hasn't been tested. **3.15 doesn't work yet:** `onnxruntime`, which `chromadb` needs, has no build for it, and `pip` stops with `No matching distribution found for onnxruntime`.
+
+Check which version your `python3` is:
 
 ```bash
-pip install -r requirements.txt
+python3 --version
+```
+
+If it isn't 3.11–3.14, install Python 3.13 (macOS: the installer from python.org, or `brew install python@3.13`) and use it by name in the next step.
+
+From the repo folder, make a private Python space for the project with that version, and switch it on:
+
+```bash
+python3.13 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+Your prompt now starts with `(.venv)`. Do this `source` step again in every new terminal window.
+
+Install the libraries once. `python3 -m pip` works even where a plain `pip` command doesn't exist, as on many Macs:
+
+```bash
+python3 -m pip install -r requirements.txt
 ```
 
 Start the server from the repo folder:
@@ -142,10 +164,10 @@ Good to know:
 
 ### How to run it
 
-Install the libraries once:
+Use Python 3.13, set up as described under the API's "How to run it" above (**3.15 doesn't work yet**). In each terminal, run `source .venv/bin/activate` first. Install the libraries once:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 **First**, start the API in one terminal, from the repo folder:
