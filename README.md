@@ -97,10 +97,32 @@ When rows are skipped, the total says so (for example "2 of 3 rows used"), so a 
 
 ### How to run it
 
-Install the libraries once:
+**Which Python:** use **Python 3.13**, the version this was tested on. The libraries need **3.11 or newer**. 3.14 should work but hasn't been tested. **3.15 doesn't work yet:** `onnxruntime`, which `chromadb` needs, has no build for it, and `pip` stops with `No matching distribution found for onnxruntime`.
+
+Check which version your `python3` is:
 
 ```bash
-pip install -r requirements.txt
+python3 --version
+```
+
+If it isn't 3.11–3.14, install Python 3.13 (macOS: the installer from python.org, or `brew install python@3.13`) and use it by name in the next step.
+
+From the repo folder, make a private Python space for the project with that version, and switch it on:
+
+```bash
+python3.13 -m venv .venv
+```
+
+```bash
+source .venv/bin/activate
+```
+
+Your prompt now starts with `(.venv)`. Do this `source` step again in every new terminal window.
+
+Install the libraries once. `python3 -m pip` works even where a plain `pip` command doesn't exist, as on many Macs:
+
+```bash
+python3 -m pip install -r requirements.txt
 ```
 
 Start the server from the repo folder:
@@ -135,3 +157,40 @@ Good to know:
 - **`/ask` only returns an answer that passed Day 29's checks:** every number must be in the chunk it cites, and every citation must be a retrieved chunk. Otherwise it answers HTTP 502 with the reasons.
 - **A bad request gets HTTP 422:** a missing `question`, a non-text value, more than 1,000 characters, or a body that isn't JSON.
 - **The stub matches exact words only.** "Salary" won't find "pay".
+
+## The Q&A web page (Day 33)
+
+`app.py` is a small web page in front of the Day 32 API: type a question, press **Ask**, and see the answer with the document chunk(s) it came from, one per line underneath. The page doesn't search the documents itself. Every answer comes from the API, so the API must be running first. Answers come only from the 3 synthetic offer documents in `docs/`.
+
+### How to run it
+
+Use Python 3.13, set up as described under the API's "How to run it" above (**3.15 doesn't work yet**). In each terminal, run `source .venv/bin/activate` first. Install the libraries once:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+**First**, start the API in one terminal, from the repo folder:
+
+```bash
+uvicorn api:app --reload
+```
+
+**Then**, in a second terminal (same folder), start the page:
+
+```bash
+streamlit run app.py
+```
+
+Your browser opens at `http://localhost:8501`. The first time, Streamlit may ask for an email in the terminal; just press Enter to skip it.
+
+Try these two questions:
+
+- `Which city pays $3,900.00?` → the Boston answer, with `boston_offer.md, chunk 1` under **Citations**.
+- `What is the signing bonus in Miami?` → `I don't know — not in the documents`, with no citations. That's the right answer, not an error: the documents don't say.
+
+Good to know:
+
+- **If the API isn't running,** the page says so and shows the command to start it. Start the API, then press **Ask** again; there's no need to restart the page.
+- **Usage statistics are off.** Streamlit sends them by default; `.streamlit/config.toml` turns that off, so nothing about your use is sent.
+- **Stop each one with Ctrl+C** in its terminal.

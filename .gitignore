@@ -14,3 +14,5 @@ offers_clean.csv
 chroma_db/
 # day27.py writes this, then moves it into place as llm_ranking.json
 llm_ranking.json.tmp
+# the private Python space the README asks you to create (Day 33); never commit it
+.venv/
