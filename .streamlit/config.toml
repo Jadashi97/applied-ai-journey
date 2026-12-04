@@ -1,0 +1,4 @@
+# Streamlit settings for this repo (Day 33).
+[browser]
+# Streamlit sends anonymous usage statistics to its makers by default. Off: nothing is sent.
+gatherUsageStats = false

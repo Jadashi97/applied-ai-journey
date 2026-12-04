@@ -135,3 +135,40 @@ Good to know:
 - **`/ask` only returns an answer that passed Day 29's checks:** every number must be in the chunk it cites, and every citation must be a retrieved chunk. Otherwise it answers HTTP 502 with the reasons.
 - **A bad request gets HTTP 422:** a missing `question`, a non-text value, more than 1,000 characters, or a body that isn't JSON.
 - **The stub matches exact words only.** "Salary" won't find "pay".
+
+## The Q&A web page (Day 33)
+
+`app.py` is a small web page in front of the Day 32 API: type a question, press **Ask**, and see the answer with the document chunk(s) it came from, one per line underneath. The page doesn't search the documents itself. Every answer comes from the API, so the API must be running first. Answers come only from the 3 synthetic offer documents in `docs/`.
+
+### How to run it
+
+Install the libraries once:
+
+```bash
+pip install -r requirements.txt
+```
+
+**First**, start the API in one terminal, from the repo folder:
+
+```bash
+uvicorn api:app --reload
+```
+
+**Then**, in a second terminal (same folder), start the page:
+
+```bash
+streamlit run app.py
+```
+
+Your browser opens at `http://localhost:8501`. The first time, Streamlit may ask for an email in the terminal; just press Enter to skip it.
+
+Try these two questions:
+
+- `Which city pays $3,900.00?` → the Boston answer, with `boston_offer.md, chunk 1` under **Citations**.
+- `What is the signing bonus in Miami?` → `I don't know — not in the documents`, with no citations. That's the right answer, not an error: the documents don't say.
+
+Good to know:
+
+- **If the API isn't running,** the page says so and shows the command to start it. Start the API, then press **Ask** again; there's no need to restart the page.
+- **Usage statistics are off.** Streamlit sends them by default; `.streamlit/config.toml` turns that off, so nothing about your use is sent.
+- **Stop each one with Ctrl+C** in its terminal.
