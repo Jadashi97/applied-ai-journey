@@ -99,7 +99,21 @@ def retrieve(question):
         return [], False
     _, reranked = rank_candidates(question)
     chunks = [c for c in reranked if c["similarity"] > 0][:top_k]
-    return chunks, bool(chunks) and chunks[0]["coverage"] >= min_coverage
+    if not chunks or chunks[0]["coverage"] < min_coverage:
+        return chunks, False
+    # Day 38 fix: a name in the question (Denver, Miami) must be in the top chunk's document.
+    # Word overlap alone let "hourly rate in Miami" match Cleveland's "hourly rate" sentence.
+    return chunks, not names_missing(question, chunks[0]["source"])
+
+
+def names_missing(question, source):
+    # A "name" = a capitalized word that doesn't start a sentence ("What", "You" are skipped).
+    names = []
+    for sentence in re.split(r"(?<=[.!?:])\s+", question.strip()):
+        names += [w for w in re.findall(r"[A-Za-z]+", sentence)[1:] if w[0].isupper() and len(w) > 1]
+    with open(f"{docs_folder}/{source}") as doc_file:
+        doc_words = set(re.findall(r"[A-Za-z]+", doc_file.read()))
+    return [name for name in names if name not in doc_words]
 
 
 #4 example Day 31: the retrieve-and-answer seam api.py calls: retrieve -> answer (or
@@ -199,7 +213,7 @@ if __name__ == "__main__":
         confident_wrong = result["answer"] != dont_know  # Miami isn't in any document
         probes.append({"question": probe, "answer": result["answer"], "citations": result["citations"],
                        "confident_wrong_answer": confident_wrong})
-        findings.append(f"NOT FIXED (known limit, out of scope for this one fix): '{probe}' -> "
+        findings.append(f"{'NOT FIXED' if confident_wrong else 'FIXED (Day 38 name check)'}: '{probe}' -> "
                         + (f"a confident answer from {result['citations']} although Miami is in no document"
                            if confident_wrong else "'I don't know'"))
     print("\n=== findings")
