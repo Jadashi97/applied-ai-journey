@@ -1,0 +1,14 @@
+# Render Blueprint for the Q&A API (Day 36). In Render: New -> Blueprint -> pick this repo.
+# Free plan: 0.1 CPU, 512 MB RAM; sleeps after 15 minutes without traffic, ~1 minute to wake.
+# Python 3.13 comes from .python-version (Render's own default is newer and untested here).
+# No environment variables or keys are needed: answers use the stub answer, and the search
+# index is rebuilt in memory at every start from docs/ (nothing is saved to disk).
+services:
+  - type: web
+    name: applied-ai-journey-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Render sends traffic to host 0.0.0.0 on the port in $PORT (10000 by default)
+    startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
