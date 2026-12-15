@@ -238,11 +238,11 @@
   ],
   "last_run": {
     "url": "http://127.0.0.1:8000",
-    "questions_score": "12/20",
+    "questions_score": "14/20",
     "groups": {
       "day29": "5/5",
       "single-doc": "2/5",
-      "mixed-doc": "0/3",
+      "mixed-doc": "2/3",
       "empty": "2/2",
       "nonsense": "2/2",
       "fourth-city": "1/3"
@@ -288,20 +288,18 @@
         "id": "q06",
         "group": "single-doc",
         "passed": false,
-        "answer": null,
+        "answer": "From boston_offer.md: \"Boston has the lowest hourly rate of the three offers but the highest weekly total, because it has the most hours and the largest stipend.\" [boston_offer.md, chunk 1]",
         "problems": [
-          "expected HTTP 200, got 502",
-          "API refused: weekly total for boston_offer.md must be $3,900.00 (anchor)"
+          "answer is missing '$35.00'"
         ]
       },
       {
         "id": "q07",
         "group": "single-doc",
         "passed": false,
-        "answer": null,
+        "answer": "From burlington_offer.md: \"Burlington has the highest hourly rate of the three offers, but its weekly total comes second because it has fewer hours and a smaller stipend than Boston.\" [burlington_offer.md, chunk 1]",
         "problems": [
-          "expected HTTP 200, got 502",
-          "API refused: weekly total for burlington_offer.md must be $3,412.00 (anchor)"
+          "answer is missing '$1,900.00'"
         ]
       },
       {
@@ -322,40 +320,33 @@
         "id": "q10",
         "group": "single-doc",
         "passed": false,
-        "answer": null,
+        "answer": "From burlington_offer.md: \"Burlington has the highest hourly rate of the three offers, but its weekly total comes second because it has fewer hours and a smaller stipend than Boston.\" [burlington_offer.md, chunk 1]",
         "problems": [
-          "expected HTTP 200, got 502",
-          "API refused: weekly total for burlington_offer.md must be $3,412.00 (anchor)"
+          "answer is missing 'emergency department'"
         ]
       },
       {
         "id": "q11",
         "group": "mixed-doc",
-        "passed": false,
-        "answer": null,
-        "problems": [
-          "expected HTTP 200, got 502",
-          "API refused: weekly total for burlington_offer.md must be $3,412.00 (anchor)"
-        ]
+        "passed": true,
+        "answer": "From burlington_offer.md: \"Burlington has the highest hourly rate of the three offers, but its weekly total comes second because it has fewer hours and a smaller stipend than Boston.\" [burlington_offer.md, chunk 1]",
+        "problems": []
       },
       {
         "id": "q12",
         "group": "mixed-doc",
-        "passed": false,
-        "answer": null,
-        "problems": [
-          "expected HTTP 200, got 502",
-          "API refused: weekly total for cleveland_offer.md must be $3,123.08 (anchor)"
-        ]
+        "passed": true,
+        "answer": "From cleveland_offer.md: \"Cleveland has the lowest weekly total of the three offers, because it has the smallest stipend.\" [cleveland_offer.md, chunk 1]",
+        "problems": []
       },
       {
         "id": "q13",
         "group": "mixed-doc",
         "passed": false,
-        "answer": null,
+        "answer": "From burlington_offer.md: \"Burlington has the highest hourly rate of the three offers, but its weekly total comes second because it has fewer hours and a smaller stipend than Boston.\" [burlington_offer.md, chunk 1]",
         "problems": [
-          "expected HTTP 200, got 502",
-          "API refused: weekly total for burlington_offer.md must be $3,412.00 (anchor)"
+          "expected I don't know, got an answer",
+          "I don't know should have no citations"
         ]
       },
       {

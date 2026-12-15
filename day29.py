@@ -250,7 +250,9 @@ def validate(answer, chunks, confident):
         in_chunks = set().union(*(money(c["text"]) for c in cited_chunks)) if cited_chunks else set()
         for value in sorted(numbers - in_chunks):
             problems.append(f"${value:,.2f} is not in the cited chunk(s)")
-        if "weekly total" in text_only.lower():
+        # Day 38 fix: only a sentence that states an amount is checked against the anchor;
+        # "highest weekly total" with no number has no total to be wrong about.
+        if "weekly total" in text_only.lower() and numbers:
             for chunk in cited_chunks:
                 expected = anchor[chunk["source"]]
                 other_cities = numbers & (set(anchor.values()) - {expected})
