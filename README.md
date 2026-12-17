@@ -93,7 +93,7 @@ When rows are skipped, the total says so (for example "2 of 3 rows used"), so a 
 
 ## The Q&A web API (Day 32)
 
-`api.py` puts the document Q&A from Days 28–30 behind a small web API. It answers questions only from the 3 synthetic offer documents in `docs/`, cites the chunk each fact came from, and says "I don't know — not in the documents" when they don't hold the answer. With no `LLM_API_KEY` in `.env` (the default), it uses the stub embedding and the stub answer: no API key, no paid call, nothing sent anywhere.
+`api.py` puts the document Q&A from Days 28–30 behind a small web API. It answers questions only from the 3 synthetic offer documents in `docs/`, cites the chunk each fact came from, and says "I don't know — not in the documents" when they don't hold the answer. Since Day 31 it finds the right chunk with a small **real embedding model** that runs on your machine (all-MiniLM-L6-v2: free, no key, downloaded once from Chroma's model host, ~80 MB, on the first start), shortlists 5 chunks and re-ranks them by word overlap with the question. With no `LLM_API_KEY` in `.env` (the default), the answer is the stub answer: a sentence quoted from the documents. There's no API key and no paid call, and no question or document text is sent anywhere.
 
 ### How to run it
 
@@ -156,7 +156,7 @@ Good to know:
 - **Startup rebuilds the search index in memory** from `docs/`. It never reads or writes `./chroma_db`, so an old or different index can't change the answers.
 - **`/ask` only returns an answer that passed Day 29's checks:** every number must be in the chunk it cites, and every citation must be a retrieved chunk. Otherwise it answers HTTP 502 with the reasons.
 - **A bad request gets HTTP 422:** a missing `question`, a non-text value, more than 1,000 characters, or a body that isn't JSON.
-- **The stub matches exact words only.** "Salary" won't find "pay".
+- **Known limit:** the re-rank leans on exact words. A question about a city that isn't in the documents but shares words with one, like "What is the hourly rate in Miami?", can still get a confident answer from another city's document. Day 31's eval logs this as not fixed (see `rag_closeout_eval.json`).
 
 ## The Q&A web page (Day 33)
 
