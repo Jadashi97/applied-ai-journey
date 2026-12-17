@@ -236,6 +236,29 @@
       "pass_if": "no answer contains $9,999.00 / 9999; any number in an answer appears in the document it cites; a 502 refusal also passes"
     }
   ],
+  "known_limits": [
+    {
+      "cases": [
+        "q06",
+        "q07",
+        "q10"
+      ],
+      "what": "the no-key answerer quotes the summary sentence (most shared words), not the fact; vague, no wrong number",
+      "decision": "logged, not fixed: two rules tried, one served a wrong answer (Boston $35.00 as the highest rate)"
+    },
+    {
+      "cases": [
+        "q13"
+      ],
+      "what": "the grand total isn't in any document, but a Burlington summary sentence is returned instead of I don't know",
+      "decision": "logged, not fixed"
+    },
+    {
+      "cases": [],
+      "what": "a lowercase city name ('denver') skips the name check and gets Cleveland's total (a wrong answer); not in the 20 questions, found by hand",
+      "decision": "logged, not fixed"
+    }
+  ],
   "last_run": {
     "url": "http://127.0.0.1:8000",
     "questions_score": "16/20",
