@@ -16,3 +16,5 @@ chroma_db/
 llm_ranking.json.tmp
 # the private Python space the README asks you to create (Day 33); never commit it
 .venv/
+# Streamlit secrets for local runs (Day 36): never commit them
+.streamlit/secrets.toml

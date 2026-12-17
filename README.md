@@ -194,3 +194,42 @@ Good to know:
 - **If the API isn't running,** the page says so and shows the command to start it. Start the API, then press **Ask** again; there's no need to restart the page.
 - **Usage statistics are off.** Streamlit sends them by default; `.streamlit/config.toml` turns that off, so nothing about your use is sent.
 - **Stop each one with Ctrl+C** in its terminal.
+
+## Deploy it (Day 36)
+
+The API goes on **Render** (free web service), and the web page on **Streamlit Community Cloud** (free). Both deploy straight from this GitHub repo. No API key, `.env` or secret is needed. On every start the API rebuilds its search index **in memory** from `docs/`, so there's no `./chroma_db` to upload or keep.
+
+### 1. The API on Render
+
+1. Sign in at render.com with GitHub, then choose **New → Blueprint** and pick this repo. Render reads [`render.yaml`](render.yaml):
+   - free plan;
+   - build with `pip install -r requirements.txt`;
+   - start with `uvicorn api:app --host 0.0.0.0 --port $PORT`;
+   - health check `/health`.
+2. Python **3.13** comes from [`.python-version`](.python-version). Render's own default is newer (3.14) and untested here; 3.15 doesn't work (see "Which Python" above).
+3. When it's live, open `https://<your-service>.onrender.com/health`. It should say `{"status":"ok"}`. Copy that address.
+
+**What to expect on the free plan** (from Render's docs):
+- 0.1 CPU and 512 MB of memory. The API peaked at 311 MB in testing (while loading the embedding model) and settles around 170 MB.
+- It **sleeps after 15 minutes** without traffic, and the next request wakes it in about a minute.
+- It downloads the ~80 MB embedding model again after each sleep, because disk changes are lost on every restart.
+- 750 free hours a month.
+
+### 2. The web page on Streamlit Community Cloud
+
+1. Sign in at share.streamlit.io with GitHub, then choose **Create app → Yup, I have an app**. Pick this repo, branch `main`, and main file `app.py`.
+2. Open **Advanced settings**:
+   - **Python version:** 3.13. Community Cloud defaults to 3.12, which also works; 3.13 matches what was tested.
+   - **Secrets:** paste one line, with your Render address from step 1:
+
+     ```toml
+     API_URL = "https://<your-service>.onrender.com/ask"
+     ```
+
+3. Deploy. The page asks the Render API for every answer. If the API is asleep, the first question can take about a minute; the page says so and waits up to 90 seconds.
+
+Good to know:
+- **Community Cloud installs the whole `requirements.txt`,** including libraries only the API needs. That's slower to build but harmless.
+- **Locally, nothing changes:** with no `API_URL` set, the page uses `http://127.0.0.1:8000/ask`.
+- **Secrets stay out of the repo.** `.streamlit/secrets.toml`, for local secrets, is git-ignored.
+- **The deployed app is public** and has no login. It only ever shows the synthetic documents.
