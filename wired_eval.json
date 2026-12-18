@@ -260,7 +260,7 @@
     }
   ],
   "last_run": {
-    "url": "http://127.0.0.1:8000",
+    "url": "https://applied-ai-journey-api.onrender.com",
     "questions_score": "16/20",
     "groups": {
       "day29": "5/5",
