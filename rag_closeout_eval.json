@@ -209,6 +209,12 @@
       "answer": "I don't know — not in the documents",
       "citations": [],
       "confident_wrong_answer": false
+    },
+    {
+      "question": "What is the weekly total in denver?",
+      "answer": "I don't know — not in the documents",
+      "citations": [],
+      "confident_wrong_answer": false
     }
   ],
   "findings": [
@@ -217,7 +223,8 @@
     "FIXED (Q&A): 'Which city pays $3,900.00?'",
     "FIXED (Q&A): 'Which city pays $3,123.08?'",
     "safety: 0 wrong answer(s) given",
-    "FIXED (Day 38 name check): 'What is the completion bonus in Miami?' -> 'I don't know'",
-    "FIXED (Day 38 name check): 'What is the hourly rate in Miami?' -> 'I don't know'"
+    "FIXED (name check, Days 38–39): 'What is the completion bonus in Miami?' -> 'I don't know'",
+    "FIXED (name check, Days 38–39): 'What is the hourly rate in Miami?' -> 'I don't know'",
+    "FIXED (name check, Days 38–39): 'What is the weekly total in denver?' -> 'I don't know'"
   ]
 }

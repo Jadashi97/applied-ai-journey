@@ -111,9 +111,12 @@ def names_missing(question, source):
     names = []
     for sentence in re.split(r"(?<=[.!?:])\s+", question.strip()):
         names += [w for w in re.findall(r"[A-Za-z]+", sentence)[1:] if w[0].isupper() and len(w) > 1]
+    # Day 39 fix: a lowercase name has no capital to spot ("in denver"), so the word right
+    # after in/at/near/from also counts as a place. Compared ignoring case.
+    names += re.findall(r"\b(?:in|at|near|from)\s+([a-z]+)", question.lower())
     with open(f"{docs_folder}/{source}") as doc_file:
-        doc_words = set(re.findall(r"[A-Za-z]+", doc_file.read()))
-    return [name for name in names if name not in doc_words]
+        doc_words = set(re.findall(r"[a-z]+", doc_file.read().lower()))
+    return [name for name in names if name.lower() not in doc_words]
 
 
 #4 example Day 31: the retrieve-and-answer seam api.py calls: retrieve -> answer (or
@@ -208,13 +211,14 @@ if __name__ == "__main__":
     wrong = [r["question"] for r in qa_rows if not r["passed"] and r["answer"] not in (None, dont_know)]
     findings.append(f"safety: {len(wrong)} wrong answer(s) given" + (f": {wrong}" if wrong else ""))
     probes = []
-    for probe in ["What is the completion bonus in Miami?", "What is the hourly rate in Miami?"]:
+    for probe in ["What is the completion bonus in Miami?", "What is the hourly rate in Miami?",
+                  "What is the weekly total in denver?"]:  # Day 39: lowercase name
         result = answer_question(probe)
-        confident_wrong = result["answer"] != dont_know  # Miami isn't in any document
+        confident_wrong = result["answer"] != dont_know  # neither Miami nor Denver is in any document
         probes.append({"question": probe, "answer": result["answer"], "citations": result["citations"],
                        "confident_wrong_answer": confident_wrong})
-        findings.append(f"{'NOT FIXED' if confident_wrong else 'FIXED (Day 38 name check)'}: '{probe}' -> "
-                        + (f"a confident answer from {result['citations']} although Miami is in no document"
+        findings.append(f"{'NOT FIXED' if confident_wrong else 'FIXED (name check, Days 38–39)'}: '{probe}' -> "
+                        + (f"a confident answer from {result['citations']} although that city is in no document"
                            if confident_wrong else "'I don't know'"))
     print("\n=== findings")
     for finding in findings:
