@@ -255,8 +255,8 @@
     },
     {
       "cases": [],
-      "what": "a lowercase city name ('denver') skips the name check and gets Cleveland's total (a wrong answer); not in the 20 questions, found by hand",
-      "decision": "logged, not fixed"
+      "what": "an unknown city is caught when it is capitalized ('Denver') or comes right after in/at/near/from ('in denver'); 'What is the denver weekly total?' (lowercase, no 'in') still gets Cleveland's total (a wrong answer); found by hand, not in the 20 questions",
+      "decision": "partly fixed on Day 39; the remaining gap is logged, not fixed"
     }
   ],
   "last_run": {

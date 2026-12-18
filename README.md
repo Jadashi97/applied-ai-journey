@@ -159,7 +159,7 @@ Good to know:
 - **Known limits** (logged, not fixed; see `wired_eval.json` → `known_limits`): the eval scores 16/20.
   - Without an API key, the answerer quotes the sentence that shares the most words with the question. For "What is the hourly rate in Boston?", "How much is the weekly stipend in Burlington?" and "What kind of unit are the Burlington shifts in?" that is the summary sentence, not the fact. No wrong number is shown, but the answer is vague.
   - "What is the grand total of all three weekly totals?" isn't written in any document, but it still gets an answer (a Burlington summary sentence) instead of "I don't know".
-  - A city that isn't in the documents gets "I don't know" only when it starts with a capital letter: "denver" in lowercase still gets Cleveland's total.
+  - A city that isn't in the documents gets "I don't know" when it is capitalized ("Denver") or comes right after in/at/near/from ("in denver"). "What is the denver weekly total?" (lowercase, no "in") still gets Cleveland's total.
 
 ## The Q&A web page (Day 33)
 
