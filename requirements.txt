@@ -10,3 +10,7 @@ chromadb==1.5.9
 fastapi==0.165.1
 uvicorn==0.54.0
 streamlit==1.68.0
+# Day 40: tokenizers is installed by chromadb, not by us, but must be pinned too. Its 1.0.0
+# release removed enable_truncation, which chromadb 1.5.9 still calls, so a fresh install
+# (like Render's build) crashed at startup. 0.23.3 is the version every eval passed on.
+tokenizers==0.23.3
