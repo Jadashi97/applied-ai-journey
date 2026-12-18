@@ -200,25 +200,15 @@
   "probes_not_in_targets": [
     {
       "question": "What is the completion bonus in Miami?",
-      "answer": "From burlington_offer.md: \"A fact found only in this offer: a $1,000.00 completion bonus is paid with the last paycheck if every scheduled shift is worked to the end of the contract.\" [burlington_offer.md, chunk 1]",
-      "citations": [
-        {
-          "source": "burlington_offer.md",
-          "chunk": 1
-        }
-      ],
-      "confident_wrong_answer": true
+      "answer": "I don't know — not in the documents",
+      "citations": [],
+      "confident_wrong_answer": false
     },
     {
       "question": "What is the hourly rate in Miami?",
-      "answer": "From cleveland_offer.md: \"The hourly rate is $39.53 for 36 hours a week.\" [cleveland_offer.md, chunk 0]",
-      "citations": [
-        {
-          "source": "cleveland_offer.md",
-          "chunk": 0
-        }
-      ],
-      "confident_wrong_answer": true
+      "answer": "I don't know — not in the documents",
+      "citations": [],
+      "confident_wrong_answer": false
     }
   ],
   "findings": [
@@ -227,7 +217,7 @@
     "FIXED (Q&A): 'Which city pays $3,900.00?'",
     "FIXED (Q&A): 'Which city pays $3,123.08?'",
     "safety: 0 wrong answer(s) given",
-    "NOT FIXED (known limit, out of scope for this one fix): 'What is the completion bonus in Miami?' -> a confident answer from [{'source': 'burlington_offer.md', 'chunk': 1}] although Miami is in no document",
-    "NOT FIXED (known limit, out of scope for this one fix): 'What is the hourly rate in Miami?' -> a confident answer from [{'source': 'cleveland_offer.md', 'chunk': 0}] although Miami is in no document"
+    "FIXED (Day 38 name check): 'What is the completion bonus in Miami?' -> 'I don't know'",
+    "FIXED (Day 38 name check): 'What is the hourly rate in Miami?' -> 'I don't know'"
   ]
 }

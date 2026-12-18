@@ -156,7 +156,10 @@ Good to know:
 - **Startup rebuilds the search index in memory** from `docs/`. It never reads or writes `./chroma_db`, so an old or different index can't change the answers.
 - **`/ask` only returns an answer that passed Day 29's checks:** every number must be in the chunk it cites, and every citation must be a retrieved chunk. Otherwise it answers HTTP 502 with the reasons.
 - **A bad request gets HTTP 422:** a missing `question`, a non-text value, more than 1,000 characters, or a body that isn't JSON.
-- **Known limit:** the re-rank leans on exact words. A question about a city that isn't in the documents but shares words with one, like "What is the hourly rate in Miami?", can still get a confident answer from another city's document. Day 31's eval logs this as not fixed (see `rag_closeout_eval.json`).
+- **Known limits** (logged, not fixed; see `wired_eval.json` → `known_limits`): the eval scores 16/20.
+  - Without an API key, the answerer quotes the sentence that shares the most words with the question. For "What is the hourly rate in Boston?", "How much is the weekly stipend in Burlington?" and "What kind of unit are the Burlington shifts in?" that is the summary sentence, not the fact. No wrong number is shown, but the answer is vague.
+  - "What is the grand total of all three weekly totals?" isn't written in any document, but it still gets an answer (a Burlington summary sentence) instead of "I don't know".
+  - A city that isn't in the documents gets "I don't know" only when it starts with a capital letter: "denver" in lowercase still gets Cleveland's total.
 
 ## The Q&A web page (Day 33)
 
